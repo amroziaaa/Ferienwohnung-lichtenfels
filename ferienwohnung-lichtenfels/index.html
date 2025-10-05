@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ferienwohnungen Lichtenfels</title>
+    <meta name="description" content="Willkommen in unseren Ferienwohnungen in Lichtenfels. Zentral, gemütlich, stilvoll.">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<!-- FIXED HEADER -->
+<header class="site-head">
+    <div class="site-head__inner">
+        <div class="brand">Ferienwohnungen Lichtenfels</div>
+        <nav class="site-nav">
+            <a href="#about">Über uns</a>
+            <a href="#wohnungen">Wohnungen</a>
+            <a href="#gaestebuch">Kommentare</a>
+            <a href="#kontakt">Kontakt</a>
+        </nav>
+    </div>
+</header>
+
+<header class="hero" id="home">
+    <!-- Posterbild, sofort sichtbar -->
+    <img class="hero-poster" src="bilder/hero-poster.jpg" alt="Ferienwohnungen Lichtenfels">
+
+    <!-- Hintergrundvideo -->
+    <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata"
+           poster="bilder/hero-poster.jpg">
+        <source src="bilder/Video%20Webseite.mp4" type="video/mp4">
+        Dein Browser unterstützt kein HTML5-Video.
+    </video>
+
+    <!-- dunkles Overlay für Lesbarkeit -->
+    <div class="overlay"></div>
+
+    <!-- Text -->
+    <div class="hero-content">
+        <h1>Willkommen zu unseren<br>Ferienwohnungen in Lichtenfels</h1>
+    </div>
+</header>
+
+
+
+<main>
+    <section id="about" class="section">
+        <h2 class="section-title">Über unsere Wohnungen</h2>
+        <p>Willkommen in unseren Ferienwohnungen in Lichtenfels – der Korbstadt am Main!
+            Unsere Apartments verbinden modernen Komfort mit einer warmen, einladenden Atmosphäre.
+            Ob Sie geschäftlich unterwegs sind oder privat entspannen möchten: bei uns finden Sie den idealen Rückzugsort.
+
+            Unsere Wohnungen sind vollständig ausgestattet – mit Küche, gemütlichem Wohnbereich.
+            Die zentrale Lage in Lichtenfels macht es Ihnen leicht, die Region zu entdecken:
+            Bamberg, Coburg und der Frankenwald sind nur wenige Kilometer entfernt.
+
+            Als Gastgeber legen wir besonderen Wert auf Sauberkeit, Komfort und eine persönliche Betreuung.
+            Wir möchten, dass Sie sich bei uns wie zu Hause fühlen und Ihren Aufenthalt unbeschwert genießen können.
+
+            Entdecken Sie Lichtenfels, genießen Sie die fränkische Gastfreundschaft und lassen Sie sich von unseren Ferienwohnungen überzeugen.
+        </p>
+    </section>
+    <!-- Wohnungen -->
+    <section id="wohnungen" class="section">
+        <h2 class="section-title">Unsere Wohnungen</h2>
+
+        <nav class="tabs" aria-label="Wohnung wählen">
+            <button aria-controls="wohnung1" aria-expanded="true" class="active" onclick="zeigeInfoA11y(this,'wohnung1')">Wohnung 1</button>
+            <button aria-controls="wohnung2" aria-expanded="false" onclick="zeigeInfoA11y(this,'wohnung2')">Wohnung 2</button>
+        </nav>
+
+        <!-- Wohnung 1 -->
+        <article id="wohnung1" class="wohnung is-visible" aria-hidden="false">
+            <p>Wohnung 1 überzeugt durch ihre hellen, freundlichen Räume und die moderne Ausstattung.
+                Die offene Küche ist vollständig eingerichtet und lädt zum gemeinsamen Kochen ein.
+                Ein gemütliches Schlafzimmer sorgt für erholsamen Schlaf, während der Wohnbereich mit  Smart-TV auch für längere Aufenthalte ideal ist.</p>
+
+            <!-- Carousel 1 -->
+            <div class="carousel" data-autoplay="true" id="car-w1">
+                <div class="carousel-track">
+                    <!-- deine Bilder hier einsetzen -->
+                    <div class="slide"><img src="bilder/wohnung1a.jpg" alt="Wohnung 1 – Bild 1"></div>
+                    <div class="slide"><img src="bilder/wohnung1b.jpg" alt="Wohnung 1 – Bild 2"></div>
+                    <div class="slide"><img src="bilder/wohnung1c.jpg" alt="Wohnung 1 – Bild 3"></div>
+                    <div class="slide"><img src="bilder/wohnung1d.jpg" alt="Wohnung 1 – Bild 4"></div>
+                </div>
+                <button class="ctrl prev" aria-label="Zurück">&#10094;</button>
+                <button class="ctrl next" aria-label="Weiter">&#10095;</button>
+                <div class="carousel-nav" aria-hidden="true"></div>
+            </div>
+        </article>
+
+        <!-- Wohnung 2 -->
+        <article id="wohnung2" class="wohnung" aria-hidden="true">
+            <p>Wohnung 2 ist modern und funktional eingerichtet – perfekt für Paare, Alleinreisende oder Geschäftsreisende.
+                Die Küche ist komplett ausgestattet, das Bad hell und modern, und der Wohnbereich bietet alle Annehmlichkeiten für einen entspannten Aufenthalt.</p>
+
+            <!-- Carousel 2 -->
+            <div class="carousel" data-autoplay="true" id="car-w2">
+                <div class="carousel-track">
+                    <div class="slide"><img src="bilder/wohnung2a.jpg" alt="Wohnung 2 – Bild 1"></div>
+                    <div class="slide"><img src="bilder/wohnung2b.jpg" alt="Wohnung 2 – Bild 2"></div>
+                    <div class="slide"><img src="bilder/wohnung2c.jpg" alt="Wohnung 2 – Bild 3"></div>
+                    <div class="slide"><img src="bilder/wohnung2d.jpg" alt="Wohnung 2 – Bild 4"></div>
+                </div>
+                <button class="ctrl prev" aria-label="Zurück">&#10094;</button>
+                <button class="ctrl next" aria-label="Weiter">&#10095;</button>
+                <div class="carousel-nav" aria-hidden="true"></div>
+            </div>
+        </article>
+    </section>
+
+
+
+
+    <!-- Gästebuch -->
+    <section id="gaestebuch" class="section">
+        <h2 class="section-title">Gästestimmen</h2>
+
+        <button class="toggle" aria-controls="commentSection" aria-expanded="false" onclick="toggleCommentsA11y(this)">
+            Kommentare einblenden
+        </button>
+
+        <div id="commentSection" class="comments" hidden></div>
+
+        <h3 class="section-title" style="margin-top:26px">Kommentar hinterlassen</h3>
+        <form id="newCommentForm" class="form" novalidate>
+            <!-- Honeypot -->
+            <input type="text" id="hp_field" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" class="hp">
+
+            <label for="newUser">Name</label>
+            <input type="text" id="newUser" maxlength="40" required>
+
+            <label for="newText">Kommentar</label>
+            <textarea id="newText" rows="3" maxlength="400" required></textarea>
+
+            <button type="submit">Senden</button>
+            <p class="form-hint" id="formHint" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt" class="section">
+        <h2 class="section-title">Kontakt</h2>
+        <p>
+            Alina Bhatti<br>
+            Tel: <a href="tel:+4917655731102">+49 176 55731102</a><br>
+            E-Mail: <a href="mailto:amroziabhatti@outlook.de">amroziabhatti@outlook.de</a>
+        </p>
+    </section>
+</main>
+
+<footer class="section" style="text-align:center">
+    © <span id="year"></span> Ferienwohnungen Lichtenfels
+</footer>
+
+<script src="main.js"></script>
+
+</body>
+</html>

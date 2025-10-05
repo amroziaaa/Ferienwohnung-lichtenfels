@@ -1,0 +1,109 @@
+/* ====== Base / Theme ====== */
+:root{
+    --accent: #0c0b0b;        /* elegantes Goldbraun */
+    --accent-dark: rgba(255, 255, 255, 0.35);
+    --ink:#111;              /* Text schwarz */
+    --muted:#666;
+    --panel:#fff;
+    --shadow:0 10px 24px rgba(0,0,0,.12);
+    --border:#e6e6e6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Helvetica, Arial, sans-serif;color:var(--ink);line-height:1.6;background:#f7f7f7}
+a{color:inherit}
+
+/* ====== HERO ====== */
+.hero{
+    position:relative; height:100vh; min-height:520px;
+    background:url("bilder/hero.jpg") center/cover no-repeat; /* <- DEIN BILD */
+    display:flex; align-items:center; justify-content:center;
+}
+.hero::before{
+    content:""; position:absolute; inset:0; background:rgba(0,0,0,.45);
+}
+.hero-content{position:relative; z-index:1; text-align:center; color:#fff; padding:24px}
+.hero h1{font-weight:700; letter-spacing:.2px; margin:0 0 18px; font-size:clamp(26px,4vw,48px)}
+/* kleine weiße Options-Spalte */
+.hero-options{
+    position:absolute; right:24px; bottom:24px; z-index:2;
+    background:#fff; color:#000; border:1px solid var(--border);
+    border-radius:14px; box-shadow:var(--shadow); padding:14px 16px; width:210px;
+}
+.hero-options h3{margin:0 0 8px; font-size:16px; letter-spacing:.3px}
+.hero-options a{
+    display:block; padding:8px 10px; border-radius:10px; text-decoration:none; font-weight:600;
+    transition:background .25s;
+}
+.hero-options a:hover{background:#f1f1f1}
+
+/* ====== Sections (weiße Spalten) ====== */
+.section{
+    background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow);
+    max-width:1100px; margin:64px auto; padding:34px 20px;
+}
+.section-title{margin:0 0 16px; text-align:center; font-weight:700; letter-spacing:.3px}
+
+/* ====== Tabs Wohnungen ====== */
+.tabs{text-align:center; margin:10px 0 18px}
+.tabs button{
+    background:var(--accent); color:#fff; border:none; border-radius:999px;
+    padding:10px 18px; margin:6px; font-weight:700; cursor:pointer;
+    transition:transform .15s, background .25s;
+}
+.tabs button:hover{background:var(--accent-dark); transform:translateY(-2px)}
+.tabs button.active{box-shadow:0 0 0 3px rgba(182,141,64,.28)}
+.wohnung{display:none}
+.wohnung.is-visible{display:block}
+
+/* ====== Carousel (Galerie) ====== */
+.carousel{position:relative; overflow:hidden; border-radius:12px}
+.carousel-track{display:flex; transition:transform .5s ease; will-change:transform}
+.slide{min-width:100%; user-select:none}
+.slide img{display:block; width:100%; height:520px; object-fit:cover}
+.carousel-nav{
+    position:absolute; inset:auto 0 12px 0; display:flex; justify-content:center; gap:8px;
+    pointer-events:none;
+}
+.dot{width:10px; height:10px; border-radius:50%; background:#ddd; pointer-events:auto; cursor:pointer}
+.dot.active{background:#333}
+.ctrl{
+    position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%;
+    background:rgba(255,255,255,.9); border:1px solid var(--border); display:grid; place-items:center; cursor:pointer;
+    box-shadow:0 6px 14px rgba(0,0,0,.18)
+}
+.ctrl:hover{background:#fff}
+.ctrl.prev{left:10px} .ctrl.next{right:10px}
+
+/* ====== Gästebuch ====== */
+.toggle{
+    display:block; margin:0 auto 14px; background:var(--accent); color:#fff; border:none; border-radius:999px;
+    padding:10px 18px; font-weight:700; cursor:pointer;
+}
+.comments{max-width:800px; margin:0 auto}
+.comment{background:#fafafa; border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:10px 0}
+.comment .head{font-weight:700}
+.form{max-width:600px; margin:12px auto; display:grid; gap:10px}
+.form label{font-weight:700}
+.form input,.form textarea{
+    padding:10px 12px; border:1px solid #ccc; border-radius:10px; font:inherit
+}
+.form button{
+    background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer
+}
+.form button:hover{background:var(--accent-dark)}
+.hp{position:absolute; left:-9999px} /* Honeypot */
+.form-hint{text-align:center; color:var(--muted)}
+
+/* ====== Kontakt ====== */
+#kontakt p{text-align:center; line-height:1.9}
+
+/* ====== Lightbox ====== */
+.lightbox{position:fixed; inset:0; background:rgba(0,0,0,.85); display:flex; justify-content:center; align-items:center; cursor:pointer; z-index:50}
+.lightbox img{max-width:92%; max-height:92%; border-radius:12px}
+
+/* ====== Responsive ====== */
+@media (max-width:900px){
+    .slide img{height:360px}
+    .hero-options{position:static; width:100%; max-width:420px; margin:14px auto 0}
+}

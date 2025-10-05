@@ -1,0 +1,237 @@
+/* ====== Base / Theme ====== */
+:root{
+    --accent: #090704;        /* elegantes Goldbraun */
+    --accent-dark: #050503;
+    --ink: #0c0b0b;              /* Text schwarz */
+    --muted: #0c0707;
+    --panel: #0c0707;
+    --shadow:0 10px 24px rgb(12, 11, 11);
+    --border: #0c0b0b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Helvetica, Arial, sans-serif;color:var(--ink);line-height:1.6;background:#f7f7f7}
+a{color:inherit}
+
+/* ====== HERO ====== */
+.hero{
+    position:relative; height:100vh; min-height:520px;
+    background:url("bilder/hero.jpg") center/cover no-repeat; /* <- DEIN BILD */
+    display:flex; align-items:center; justify-content:center;
+}
+.hero::before{
+    content:""; position:absolute; inset:0; background:rgba(0,0,0,.45);
+}
+.hero-content{position:relative; z-index:1; text-align:center; color:#fff; padding:24px}
+.hero h1{font-weight:700; letter-spacing:.2px; margin:0 0 18px; font-size:clamp(26px,4vw,48px)}
+/* kleine weiße Options-Spalte */
+.hero-options{
+    position:absolute; right:24px; bottom:24px; z-index:2;
+    background:#fff; color:#000; border:1px solid var(--border);
+    border-radius:14px; box-shadow:var(--shadow); padding:14px 16px; width:210px;
+}
+.hero-options h3{margin:0 0 8px; font-size:16px; letter-spacing:.3px}
+.hero-options a{
+    display:block; padding:8px 10px; border-radius:10px; text-decoration:none; font-weight:600;
+    transition:background .25s;
+}
+.hero-options a:hover{background:#f1f1f1}
+
+/* ====== Sections (weiße Spalten) ====== */
+.section{
+    background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow);
+    max-width:1100px; margin:64px auto; padding:34px 20px;
+}
+.section-title{margin:0 0 16px; text-align:center; font-weight:700; letter-spacing:.3px}
+
+/* ====== Tabs Wohnungen ====== */
+.tabs{text-align:center; margin:10px 0 18px}
+.tabs button{
+    background:var(--accent); color:#fff; border:none; border-radius:999px;
+    padding:10px 18px; margin:6px; font-weight:700; cursor:pointer;
+    transition:transform .15s, background .25s;
+}
+.tabs button:hover{background:var(--accent-dark); transform:translateY(-2px)}
+.tabs button.active{box-shadow:0 0 0 3px rgba(182,141,64,.28)}
+.wohnung{display:none}
+.wohnung.is-visible{display:block}
+
+/* ====== Carousel (Galerie) ====== */
+.carousel{position:relative; overflow:hidden; border-radius:12px}
+.carousel-track{display:flex; transition:transform .5s ease; will-change:transform}
+.slide{min-width:100%; user-select:none}
+.slide img{display:block; width:100%; height:520px; object-fit:cover}
+.carousel-nav{
+    position:absolute; inset:auto 0 12px 0; display:flex; justify-content:center; gap:8px;
+    pointer-events:none;
+}
+.dot{width:10px; height:10px; border-radius:50%; background:#ddd; pointer-events:auto; cursor:pointer}
+.dot.active{background:#333}
+.ctrl{
+    position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%;
+    background:rgba(255,255,255,.9); border:1px solid var(--border); display:grid; place-items:center; cursor:pointer;
+    box-shadow:0 6px 14px rgba(0,0,0,.18)
+}
+.ctrl:hover{background:#fff}
+.ctrl.prev{left:10px} .ctrl.next{right:10px}
+
+/* ====== Gästebuch ====== */
+.toggle{
+    display:block; margin:0 auto 14px; background:var(--accent); color:#fff; border:none; border-radius:999px;
+    padding:10px 18px; font-weight:700; cursor:pointer;
+}
+.comments{max-width:800px; margin:0 auto}
+.comment{background:#fafafa; border:1px solid var(--border); border-radius:12px; padding:12px 14px; margin:10px 0}
+.comment .head{font-weight:700}
+.form{max-width:600px; margin:12px auto; display:grid; gap:10px}
+.form label{font-weight:700}
+.form input,.form textarea{
+    padding:10px 12px; border:1px solid #ccc; border-radius:10px; font:inherit
+}
+.form button{
+    background:var(--accent); color:#fff; border:none; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer
+}
+.form button:hover{background:var(--accent-dark)}
+.hp{position:absolute; left:-9999px} /* Honeypot */
+.form-hint{text-align:center; color:var(--muted)}
+
+/* ====== Kontakt ====== */
+#kontakt p{text-align:center; line-height:1.9}
+
+/* ====== Lightbox ====== */
+.lightbox{position:fixed; inset:0; background:rgba(0,0,0,.85); display:flex; justify-content:center; align-items:center; cursor:pointer; z-index:50}
+.lightbox img{max-width:92%; max-height:92%; border-radius:12px}
+
+/* ====== Responsive ====== */
+@media (max-width:900px){
+    .slide img{height:360px}
+    .hero-options{position:static; width:100%; max-width:420px; margin:14px auto 0}
+}
+
+
+
+
+/* ==== Fixed Top Header ==== */
+.site-head {
+    position: fixed;   /* bleibt immer oben */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+.site-head__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: .3px;
+    color: var(--ink);
+}
+
+.site-nav {
+    display: flex;
+    gap: 24px;
+}
+
+.site-nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color .2s;
+}
+
+.site-nav a:hover {
+    color: var(--accent);
+}
+
+/* Abstand unter dem Header, damit er nicht den Hero überdeckt */
+.hero {
+    margin-top: 70px; /* Höhe des Headers (anpassen falls nötig) */
+}
+
+
+
+/* Aktiver Menüpunkt */
+.site-nav a.active {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2px;
+}
+/* --- Poster + Video layering --- */
+.hero { position:relative; height:100vh; min-height:520px; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-top:70px; }
+.hero-poster, .hero-video, .overlay { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+/* Reihenfolge */
+.hero-poster { z-index:0; opacity:1; transition:opacity .5s ease; }
+.hero-video  { z-index:0; opacity:0; transition:opacity .5s ease; }
+.overlay     { z-index:1; background:rgba(0,0,0,.45); }
+.hero-content{ position:relative; z-index:2; color:#fff; text-align:center; padding:24px; opacity:0; transform:translateY(30px); animation:fadeSlideIn 1.2s ease-out .4s forwards; }
+
+@keyframes fadeSlideIn { from{opacity:0; transform:translateY(30px)} to{opacity:1; transform:translateY(0)} }
+
+/* Wenn Video spielt: Poster aus, Video ein */
+.hero.is-playing .hero-poster { opacity:0; }
+.hero.is-playing .hero-video  { opacity:1; }
+
+
+/* ===== MODERNER LOOK – OVERRIDES ===== */
+
+/* 1) Gesamthintergrund neutral, mehr Zeilenabstand */
+body {
+    background: #ffffff;
+    color: #222;
+    line-height: 1.8;
+}
+
+/* 2) Sections ohne „Kartenlook“ (kein Rahmen, kein dicker Schatten) */
+.section {
+    max-width: 1000px;
+    margin: 80px auto;
+    padding: 20px 24px;
+    background: #fff;
+    border: none;            /* Rand aus */
+    border-radius: 0;        /* Rundungen aus */
+    box-shadow: none;        /* Schatten aus */
+}
+
+/* 3) Überschriften moderner & mit mehr Luft */
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 40px;
+    color: #111;
+}
+
+/* 4) Kommentare dezent statt „Karte“ */
+.comment {
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 16px 0;
+}
+
+/* 5) Footer als klares Seitenende (dunkel, clean) */
+footer.section {
+    background: #f9f9f9;
+    color: #0c0b0b;
+    margin-top: 100px;
+    padding: 32px 20px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+
